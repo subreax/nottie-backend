@@ -2,6 +2,7 @@
   "name": "nottie-backend",
   "main": "src/main.js",
   "scripts": {
+    "tsc-watch": "tsc -w",
     "start": "node --env-file=.env dist/main.js",
     "build": "tsc -p tsconfig.json",
     "dev": "ts-node src/main.ts"
@@ -10,14 +11,15 @@
   "dependencies": {
     "@fastify/cors": "^11.1.0",
     "@fastify/mongodb": "^9.0.2",
+    "@fastify/type-provider-typebox": "^6.1.0",
     "fastify": "^5.6.1",
-    "fastify-plugin": "^5.1.0"
+    "fastify-plugin": "^5.1.0",
+    "typebox": "^1.0.41"
   },
   "devDependencies": {
-    "@sinclair/typebox": "^0.34.41",
     "@types/node": "^24.7.2",
+    "fastify-cli": "^7.4.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3",
-    "fastify-cli": "^7.4.0"
+    "typescript": "^5.9.3"
   }
 }
