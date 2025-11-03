@@ -2,10 +2,10 @@
   "name": "nottie-backend",
   "main": "src/main.js",
   "scripts": {
-    "tsc-watch": "tsc -w",
-    "start": "node --env-file=.env dist/main.js",
-    "build": "tsc -p tsconfig.json",
-    "dev": "ts-node src/main.ts"
+    "start": "fastify start --ignore-watch=.ts$ -w -l info -P dist/main.js",
+    "build": "tsc",
+    "watch": "tsc -w",
+    "dev": "npm run build && concurrently -k -p \"[{name}]\" -n \"tsc,app\" -c \"grey,cyan\" \"npm:watch\" \"npm:start\""
   },
   "type": "module",
   "dependencies": {
@@ -14,12 +14,14 @@
     "@fastify/type-provider-typebox": "^6.1.0",
     "fastify": "^5.6.1",
     "fastify-plugin": "^5.1.0",
+    "mongodb": "^6.20.0",
     "typebox": "^1.0.41"
   },
   "devDependencies": {
     "@types/node": "^24.7.2",
     "fastify-cli": "^7.4.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "concurrently": "^9.2.1"
   }
 }
